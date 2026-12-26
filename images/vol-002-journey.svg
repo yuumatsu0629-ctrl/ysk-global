@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="t d">
+<title id="t">人類の堕落と回復への歩み</title><desc id="d">エデンから希望の光へ続く道を描いた、聖書の歴史を象徴するイラスト</desc>
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#243b5a"/><stop offset=".52" stop-color="#e5a76c"/><stop offset="1" stop-color="#f5dca7"/></linearGradient>
+ <linearGradient id="land" x2="0" y2="1"><stop stop-color="#8b9c73"/><stop offset="1" stop-color="#344d46"/></linearGradient>
+ <linearGradient id="sun"><stop stop-color="#fff3c4"/><stop offset="1" stop-color="#e8a84e"/></linearGradient>
+ <linearGradient id="path" x2="0" y2="1"><stop stop-color="#f5dfb2"/><stop offset="1" stop-color="#b88958"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="24"/></filter>
+</defs>
+<rect width="1600" height="900" fill="url(#sky)"/>
+<circle cx="1290" cy="300" r="150" fill="#fff2c4" opacity=".75" filter="url(#glow)"/><circle cx="1290" cy="300" r="88" fill="url(#sun)"/>
+<path d="M0 470 Q220 350 420 470 T850 450 T1250 430 T1600 460 V900 H0Z" fill="#788b77"/>
+<path d="M0 560 Q240 430 470 560 T950 530 T1600 510 V900 H0Z" fill="url(#land)"/>
+<path d="M0 660 Q280 560 520 650 T1000 610 T1600 640 V900 H0Z" fill="#344c43"/>
+<path d="M420 900 C500 760 680 760 760 660 C860 530 1010 560 1120 480 C1190 430 1250 420 1320 410" fill="none" stroke="#795c43" stroke-width="190" opacity=".35"/>
+<path d="M420 900 C500 760 680 760 760 660 C860 530 1010 560 1120 480 C1190 430 1250 420 1320 410" fill="none" stroke="url(#path)" stroke-width="148"/>
+<path d="M0 0 Q180 40 260 180 Q310 270 250 390 Q170 340 120 260 Q60 170 0 170Z" fill="#263d32"/>
+<path d="M0 90 Q130 65 250 180 M0 180 Q140 150 270 240 M0 260 Q120 230 245 310" fill="none" stroke="#71865d" stroke-width="28" stroke-linecap="round"/>
+<g fill="#d7b76d"><circle cx="230" cy="200" r="15"/><circle cx="280" cy="270" r="12"/><circle cx="170" cy="310" r="10"/></g>
+<!-- ark and rainbow: Noah -->
+<path d="M430 445 Q500 380 600 445 L575 500 H455Z" fill="#70513b" stroke="#e4c69a" stroke-width="8"/>
+<path d="M470 435 V395 H560 V435" fill="#9b7552" stroke="#e4c69a" stroke-width="7"/>
+<path d="M340 410 Q480 250 640 410" fill="none" stroke="#f4d38c" stroke-width="13" opacity=".75"/>
+<!-- distant city -->
+<g fill="#c6b18a" opacity=".9"><rect x="1000" y="420" width="26" height="75"/><rect x="1040" y="395" width="34" height="100"/><rect x="1085" y="430" width="24" height="65"/><rect x="1120" y="380" width="38" height="115"/><rect x="1170" y="420" width="24" height="75"/></g>
+<g stroke="#e6d6b5" stroke-width="9" fill="none"><path d="M1025 420 V385 M1040 395 V365 M1138 380 V345"/></g>
+<!-- three crosses on hill -->
+<path d="M1430 510 Q1500 440 1600 485 V620 H1400Z" fill="#596451"/>
+<g stroke="#443d37" stroke-width="15" stroke-linecap="round"><path d="M1490 445 V535 M1468 474 H1512 M1550 465 V530 M1532 483 H1568 M1435 480 V535 M1420 494 H1450"/></g>
+<!-- pilgrims -->
+<g stroke="#3d3430" stroke-width="8" stroke-linecap="round">
+ <g transform="translate(680 610)"><path d="M0 35 Q-12 5 0 -18 Q18 -30 30 -8 L36 36Z" fill="#b8a28a"/><circle cx="16" cy="-30" r="16" fill="#d4b99a"/><path d="M10 40 L-8 105 M26 40 L42 105"/></g>
+ <g transform="translate(790 650)"><path d="M0 30 Q-10 0 0 -20 Q20 -32 32 -8 L38 30Z" fill="#7e8790"/><circle cx="17" cy="-31" r="15" fill="#d8b99b"/><path d="M10 36 L-4 98 M29 36 L46 98"/></g>
+ <g transform="translate(880 690)"><path d="M0 28 Q-8 0 0 -18 Q18 -28 29 -5 L34 28Z" fill="#d0b48a"/><circle cx="15" cy="-29" r="14" fill="#d8b99b"/><path d="M9 34 L-3 88 M27 34 L40 88"/></g>
+ <g transform="translate(970 640)"><path d="M0 30 Q-10 0 0 -20 Q18 -30 30 -6 L36 30Z" fill="#596b75"/><circle cx="16" cy="-31" r="15" fill="#d8b99b"/><path d="M10 36 L-3 98 M28 36 L43 98"/></g>
+ <g transform="translate(1060 585)"><path d="M0 28 Q-10 0 0 -18 Q18 -28 29 -5 L34 28Z" fill="#9d7659"/><circle cx="15" cy="-29" r="14" fill="#d8b99b"/><path d="M9 34 L-3 88 M27 34 L40 88"/></g>
+</g>
+<g fill="#fff4d8" opacity=".75"><circle cx="730" cy="520" r="4"/><circle cx="920" cy="390" r="5"/><circle cx="1210" cy="560" r="4"/><circle cx="1380" cy="650" r="5"/></g>
+<rect x="0" y="820" width="1600" height="80" fill="#17283b" opacity=".55"/>
+<text x="70" y="870" fill="#f6e7c6" font-family="Georgia,serif" font-size="26" letter-spacing="4">FROM EDEN TOWARD RESTORATION</text>
+</svg>
