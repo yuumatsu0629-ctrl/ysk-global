@@ -33,7 +33,7 @@
 <div class="imageSlots" id="slots"></div>
 <div class="btns" style="margin-top:12px"><button class="btn" id="addSlot">＋ 写真を追加</button><button class="btn" id="clearSlots">この表示の画像をすべて外す</button></div>
 </section>
-<section class="previewPanel"><h2>記事プレビュー</h2><div class="preview" id="preview"><div class="kicker" id="pVol">VOL.006 · THE MESSIAH</div><h3 id="pTitle"></h3><div class="subtitle" id="pSubtitle"></div><p class="dek" id="pDek"></p><div id="pImages"></div><div class="bodyPreview" id="pBody"></div></div></section>
+<section class="previewPanel"><h2>記事プレビュー</h2><div class="preview" id="preview"><div class="kicker" id="pVol">VOL.006 · THE MESSIAH</div><h3 id="pTitle"></h3><div class="subtitle" id="pSubtitle"></div><p class="dek" id="pDek"></p><div id="pImages"></div><div class="bodyPreview" id="pBody"></div></div><h2 style="margin-top:18px">目次カードプレビュー</h2><div id="cardPreview" style="max-width:850px;margin:auto;border:1px solid var(--line);padding:12px;border-radius:8px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px;align-items:center"><div id="cardPhoto" style="aspect-ratio:16/9;background:#eee;overflow:hidden"><span style="color:#889">カード画像</span></div><div><div class="eyebrow" id="cardVol">VOL.006</div><strong id="cardTitle"></strong><p class="sub" id="cardDek"></p></div></div></section>
 <div class="notice">この試作版は、画像・文章の編集操作とプレビューを確認するためのものです。ローカル画像はブラウザ内でプレビューできますが、公開サイトへのアップロード・反映はまだ行いません。保存した編集データを確認してから、承認後に本番サイトへ反映する設計です。現時点ではログイン認証や複数端末同期はありません。</div>
 </div></div>
 <p class="footer">YSK GLOBAL · CONTENT STUDIO PROTOTYPE · 既存記事・公開ページには変更を加えません。</p>
@@ -67,7 +67,9 @@ function renderSlots(){
 }
 function renderPreview(){
  $("pTitle").textContent=$("title").value;$("pSubtitle").textContent=$("subtitle").value;$("pDek").textContent=$("dek").value;$("pBody").textContent=$("body").value;$("pVol").textContent="VOL."+currentId+" · YSK GLOBAL";
- const arr=[...slots.article,...(slots.card.length?[]:[])];$("pImages").innerHTML=arr.filter(s=>s.src).map(s=>'<figure style="margin:18px 0"><div style="height:auto;aspect-ratio:16/9;overflow:hidden;background:#eee;position:relative"><img src="'+s.src+'" alt="'+esc(s.alt)+'" style="width:'+s.zoom+'%;height:'+s.zoom+'%;max-width:none;object-fit:cover;position:absolute;left:'+s.x+'%;top:'+s.y+'%;transform:translate(-'+s.x+'%,-'+s.y+'%)"></div><figcaption style="font:11px Arial;color:#788294;margin-top:5px">'+esc(s.caption)+'</figcaption></figure>').join("");
+ const arr=[...slots.article];$("pImages").innerHTML=arr.filter(s=>s.src).map(s=>'<figure style="margin:18px 0"><div style="height:auto;aspect-ratio:16/9;overflow:hidden;background:#eee;position:relative"><img src="'+s.src+'" alt="'+esc(s.alt)+'" style="width:'+s.zoom+'%;height:'+s.zoom+'%;max-width:none;object-fit:cover;position:absolute;left:'+s.x+'%;top:'+s.y+'%;transform:translate(-'+s.x+'%,-'+s.y+'%)"></div><figcaption style="font:11px Arial;color:#788294;margin-top:5px">'+esc(s.caption)+'</figcaption></figure>').join("");
+ const card=slots.card.find(s=>s.src);$("cardTitle").textContent=$("title").value;$("cardDek").textContent=$("dek").value;
+ $("cardPhoto").innerHTML=card?'<img src="'+card.src+'" alt="'+esc(card.alt)+'" style="width:'+card.zoom+'%;height:'+card.zoom+'%;max-width:none;object-fit:cover;position:relative;left:'+card.x+'%;top:'+card.y+'%;transform:translate(-'+card.x+'%,-'+card.y+'%)">':'<div style="height:100%;display:grid;place-items:center;color:#899">カード画像を設定してください</div>';
 }
 function refresh(){renderSlots();renderPreview()}
 $("articleImages").onclick=()=>{mode="article";$("articleImages").classList.add("active");$("cardImage").classList.remove("active");$("imageHelp").textContent="記事本文に掲載する写真を最大6枚まで管理できます。画像を追加・差し替え・削除し、位置と倍率を個別に調整できます。";refresh()};
@@ -83,5 +85,5 @@ $("import").onclick=()=>$("importFile").click();
 $("importFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(d.version!==1)throw Error();currentId=d.article;$("article").value=currentId;$("language").value=d.language;$("title").value=d.title;$("subtitle").value=d.subtitle;$("dek").value=d.dek;$("body").value=d.body;slots=d.slots;refresh();$("status").textContent="編集データを読み込みました。"}catch(err){$("status").textContent="ファイル形式が違うか、読み込みに失敗しました。"}e.target.value=""};
 try{localDrafts=JSON.parse(localStorage.getItem("ysk-content-studio-v1")||"{}")}catch(e){}
 if(localDrafts["006:ja"]){const d=localDrafts["006:ja"];$("title").value=d.title;$("subtitle").value=d.subtitle;$("dek").value=d.dek;$("body").value=d.body;slots=d.slots||slots}
-slots.article=initial;refresh();
+if(!slots.article||!slots.article.length)slots.article=initial;refresh();
 </script></body></html>
