@@ -3,7 +3,7 @@
 <title>YSK GLOBAL｜コンテンツ編集スタジオ（試作）</title>
 <style>
 :root{--navy:#172338;--gold:#9b7b43;--line:#e4e7eb;--muted:#667286;--paper:#f7f6f2}*{box-sizing:border-box}body{margin:0;background:#f4f5f7;color:var(--navy);font-family:Arial,"Noto Sans JP",sans-serif}.wrap{max-width:1380px;margin:auto;padding:22px}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;border-bottom:1px solid var(--line);padding-bottom:18px}.eyebrow{font-size:11px;letter-spacing:.14em;color:var(--gold)}h1{font:26px Georgia,serif;margin:5px 0}.sub{font-size:13px;color:var(--muted)}.pill{border:1px solid #e4d7b8;background:#fffaf0;color:#765d2c;border-radius:30px;padding:7px 12px;font-size:11px}.grid{display:grid;grid-template-columns:340px minmax(0,1fr);gap:18px;margin-top:18px}.panel,.work,.previewPanel{background:white;border:1px solid var(--line);border-radius:12px;padding:17px;min-width:0}.panel h2,.work h2,.previewPanel h2{font-size:15px;margin:0 0 12px}.field{margin:13px 0}.field label{display:block;font-size:12px;font-weight:bold;margin-bottom:6px;color:#536075}.field input[type=text],.field textarea,.field select{width:100%;border:1px solid #dce1e7;border-radius:7px;padding:10px;font:14px/1.6 Arial,"Noto Sans JP",sans-serif;color:var(--navy);background:white}.field textarea{min-height:80px;resize:vertical}.field textarea.body{min-height:270px;font-family:ui-monospace,monospace;font-size:12px}.btns{display:flex;flex-wrap:wrap;gap:8px}.btn{border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--navy);padding:9px 11px;cursor:pointer;font-size:12px}.btn.primary{background:var(--navy);color:white;border-color:var(--navy)}.btn.danger{color:#9a3e36}.btn:disabled{opacity:.4}.right{display:grid;gap:18px}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}.tabs button.active{background:#f8f3e8;border-color:#c4a66b}.imageSlots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.slot{border:1px solid var(--line);border-radius:9px;padding:10px;min-width:0}.slotHead{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12px;font-weight:bold;margin-bottom:8px}.slotPreview{width:100%;height:130px;aspect-ratio:16/9;position:relative;overflow:hidden;background:#f1f0ec;border-radius:6px;cursor:grab;touch-action:none}.slotPreview:active{cursor:grabbing}.slotPreview img{position:absolute;max-width:none;object-fit:cover;user-select:none;-webkit-user-drag:none;pointer-events:none;transition:none;will-change:width,height,left,top,transform}.slot .empty{height:130px;background:#f5f5f3;border:1px dashed #cbd1d9;border-radius:6px;display:grid;place-items:center;color:#929aa6;font-size:12px}.slot .field{margin:8px 0}.slot input[type=text]{font-size:11px;padding:7px}.slot input[type=file]{width:100%;font-size:11px}.slot .btns{margin-top:8px}.slot .btn{padding:7px;font-size:11px}.help{font-size:11px;line-height:1.7;color:var(--muted);margin:9px 0}.preview{border:1px solid var(--line);border-radius:8px;padding:22px;max-width:850px;margin:auto;background:white}.preview .kicker{font-size:11px;letter-spacing:.13em;color:var(--gold)}.preview h3{font: bold 30px/1.5 Georgia,"Noto Serif JP",serif;margin:10px 0}.preview .subtitle{font-size:17px;color:#596577}.preview .dek{border-left:3px solid #b89550;padding:8px 13px;color:#596577}.preview .bodyPreview{font:15px/2 Georgia,"Noto Serif JP",serif;white-space:pre-wrap}.preview .bodyPreview img{max-width:100%;height:auto}
-.articlePhoto{margin:24px 0 28px;max-width:100%;clear:both}.articlePhoto .photoFrame{width:100%;aspect-ratio:16/9;position:relative;overflow:hidden;background:#f3f0e9}.articlePhoto img{position:absolute;max-width:none;object-fit:cover}.articlePhoto figcaption{font:11px/1.6 Arial,sans-serif;color:#9299a2;margin-top:6px}.template-classic .heroPhoto{margin:24px 0 32px}.template-classic .supportPhoto{max-width:72%;margin:28px auto}.template-alternating .heroPhoto{margin:24px 0 32px}.template-alternating .floatRight{float:right;width:43%;margin:8px 0 18px 24px;clear:none}.template-alternating .floatLeft{float:left;width:43%;margin:8px 24px 18px 0;clear:none}.template-gallery .heroPhoto{margin:24px 0 30px}.photoGallery{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:28px 0}.photoGallery .articlePhoto{margin:0}.template-gallery .photoGallery .photoFrame{aspect-ratio:4/3}.bodyPreview:after{content:"";display:block;clear:both}@media(max-width:600px){.template-classic .supportPhoto{max-width:100%}.template-alternating .floatRight,.template-alternating .floatLeft{float:none;width:100%;margin:22px 0}.photoGallery{grid-template-columns:1fr}}.notice{background:#fff8e8;border:1px solid #eadbb7;border-radius:8px;padding:12px;color:#6d5a31;font-size:12px;line-height:1.7}.status{font-size:12px;min-height:18px;color:#53745a;margin-top:8px}.file{display:none}.langNote{font-size:11px;color:#7d8796}.footer{font-size:11px;color:#8993a1;margin:18px 0}.columns{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:980px){.grid{grid-template-columns:1fr}.imageSlots{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.wrap{padding:12px}.top{align-items:flex-start;flex-direction:column}.imageSlots{grid-template-columns:1fr}.slotPreview,.slot .empty{height:180px}.preview{padding:15px}.preview h3{font-size:24px}.columns{grid-template-columns:1fr}}
+.articlePhoto{margin:24px 0 28px;max-width:100%;clear:both}.articlePhoto .photoFrame{width:100%;aspect-ratio:16/9;position:relative;overflow:hidden;background:#f3f0e9}.articlePhoto img{position:absolute;max-width:none;object-fit:cover}.articlePhoto figcaption{font:11px/1.6 Arial,sans-serif;color:#9299a2;margin-top:6px}.editorialFlow .inlineEditorial{width:100%;max-width:680px;margin:34px auto 38px}.editorialFlow .inlineEditorial .photoFrame{aspect-ratio:16/9}.editorialFlow p{font:16px/2 Georgia,"Noto Serif JP",serif;color:#273449;margin:0 0 22px}.editorialFlow h4{font:600 22px/1.6 Georgia,"Noto Serif JP",serif;color:#172338;margin:42px 0 18px;padding-left:14px;border-left:3px solid #b89550}.editorialFlow .inlineEditorial figcaption{font:11px/1.6 Arial,sans-serif;color:#9299a2;margin-top:8px}.editorialFlow .inlineEditorial{clear:both}.template-classic .supportPhoto{max-width:72%;margin:28px auto}.template-alternating .heroPhoto{margin:24px 0 32px}.template-alternating .floatRight{float:right;width:43%;margin:8px 0 18px 24px;clear:none}.template-alternating .floatLeft{float:left;width:43%;margin:8px 24px 18px 0;clear:none}.template-gallery .heroPhoto{margin:24px 0 30px}.photoGallery{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:28px 0}.photoGallery .articlePhoto{margin:0}.template-gallery .photoGallery .photoFrame{aspect-ratio:4/3}.bodyPreview:after{content:"";display:block;clear:both}@media(max-width:600px){.template-classic .supportPhoto{max-width:100%}.template-alternating .floatRight,.template-alternating .floatLeft{float:none;width:100%;margin:22px 0}.photoGallery{grid-template-columns:1fr}}.notice{background:#fff8e8;border:1px solid #eadbb7;border-radius:8px;padding:12px;color:#6d5a31;font-size:12px;line-height:1.7}.status{font-size:12px;min-height:18px;color:#53745a;margin-top:8px}.file{display:none}.langNote{font-size:11px;color:#7d8796}.footer{font-size:11px;color:#8993a1;margin:18px 0}.columns{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:980px){.grid{grid-template-columns:1fr}.imageSlots{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.wrap{padding:12px}.top{align-items:flex-start;flex-direction:column}.imageSlots{grid-template-columns:1fr}.slotPreview,.slot .empty{height:180px}.preview{padding:15px}.preview h3{font-size:24px}.columns{grid-template-columns:1fr}}
 </style></head><body><main class="wrap">
 <header class="top"><div><div class="eyebrow">YSK GLOBAL · PRIVATE CONTENT STUDIO</div><h1>記事編集スタジオ（試作版）</h1><div class="sub">記事本文・複数画像・目次カードを一か所で編集するための確認用ツール</div></div><span class="pill">試作 · 公開サイトには未反映</span></header>
 <div class="grid">
@@ -34,7 +34,7 @@
 <div class="imageSlots" id="slots"></div>
 <div class="btns" style="margin-top:12px"><button class="btn" id="addSlot">＋ 写真を追加</button><button class="btn" id="clearSlots">この表示の画像をすべて外す</button></div>
 </section>
-<section class="previewPanel"><h2>記事プレビュー</h2><div class="field" style="max-width:850px;margin:0 auto 12px"><label for="layoutTemplate">記事レイアウトテンプレート</label><select id="layoutTemplate"><option value="classic">Template A｜Vol.001型・メイン画像＋本文中に配置</option><option value="alternating">Template B｜左右交互・写真と文章の流れ</option><option value="gallery">Template C｜メイン画像＋補助写真2枚の並列</option></select></div><div class="preview" id="preview"><div class="kicker" id="pVol">VOL.006 · THE MESSIAH</div><h3 id="pTitle"></h3><div class="subtitle" id="pSubtitle"></div><p class="dek" id="pDek"></p><div id="pImages"></div><div class="bodyPreview" id="pBody"></div></div><h2 style="margin-top:18px">目次カードプレビュー</h2><div id="cardPreview" style="max-width:850px;margin:auto;border:1px solid var(--line);padding:12px;border-radius:8px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px;align-items:center"><div id="cardPhoto" style="aspect-ratio:16/9;background:#eee;overflow:hidden"><span style="color:#889">カード画像</span></div><div><div class="eyebrow" id="cardVol">VOL.006</div><strong id="cardTitle"></strong><p class="sub" id="cardDek"></p></div></div></section>
+<section class="previewPanel"><h2>記事プレビュー</h2><p class="help" style="max-width:850px;margin:0 auto 12px">写真は本文の章と章の間に自然に配置されます。各画像カードで挿入位置を選べます。</p><div class="preview" id="preview"><div class="kicker" id="pVol">VOL.006 · THE MESSIAH</div><h3 id="pTitle"></h3><div class="subtitle" id="pSubtitle"></div><p class="dek" id="pDek"></p><div id="pImages"></div><div class="bodyPreview" id="pBody"></div></div><h2 style="margin-top:18px">目次カードプレビュー</h2><div id="cardPreview" style="max-width:850px;margin:auto;border:1px solid var(--line);padding:12px;border-radius:8px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px;align-items:center"><div id="cardPhoto" style="aspect-ratio:16/9;background:#eee;overflow:hidden"><span style="color:#889">カード画像</span></div><div><div class="eyebrow" id="cardVol">VOL.006</div><strong id="cardTitle"></strong><p class="sub" id="cardDek"></p></div></div></section>
 <div class="notice">この試作版は、画像・文章の編集操作とプレビューを確認するためのものです。ローカル画像はブラウザ内でプレビューできますが、公開サイトへのアップロード・反映はまだ行いません。保存した編集データを確認してから、承認後に本番サイトへ反映する設計です。現時点ではログイン認証や複数端末同期はありません。</div>
 </div></div>
 <p class="footer">YSK GLOBAL · CONTENT STUDIO PROTOTYPE · 既存記事・公開ページには変更を加えません。</p>
@@ -43,8 +43,8 @@
 const $=id=>document.getElementById(id);let mode="article";let slots={article:[],card:[]};let currentId="006";let localDrafts={};const MAX=6;
 const initial=[
 {src:"https://commons.wikimedia.org/wiki/Special:FilePath/Jacopo_Tintoretto_-_Crucifixion_-_WGA22516.jpg?width=1600",alt:"十字架刑を描いた歴史的絵画",x:50,y:50,zoom:100,caption:"Jacopo Tintoretto, Crucifixion (1565)"},
-{src:"",alt:"補助画像2",x:50,y:50,zoom:100,caption:""},
-{src:"",alt:"補助画像3",x:50,y:50,zoom:100,caption:""}
+{place:"3",src:"",alt:"補助画像2",x:50,y:50,zoom:100,caption:""},
+{place:"5",src:"",alt:"補助画像3",x:50,y:50,zoom:100,caption:""}
 ];
 
 const langFolders={ja:"",ko:"ko/",en:"en/",es:"es/",pt:"pt/"};
@@ -76,13 +76,14 @@ async function loadLocalizedArticle(){
 }
 
 function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
-function data(){return {version:1,template:$("layoutTemplate")?.value||"classic",article:currentId,language:$("language").value,title:$("title").value,subtitle:$("subtitle").value,dek:$("dek").value,body:$("body").value,slots}}
+function data(){return {version:1,article:currentId,language:$("language").value,title:$("title").value,subtitle:$("subtitle").value,dek:$("dek").value,body:$("body").value,slots}}
 function renderSlots(){
  const list=slots[mode];$("slots").innerHTML=list.map((s,i)=>'<div class="slot"><div class="slotHead"><span>画像 '+(i+1)+'</span><span>'+(mode==="article"?"本文":"目次カード")+'</span></div>'+(s.src?'<div class="slotPreview" data-drag="'+i+'"><img src="'+s.src+'" alt="" style="width:'+s.zoom+'%;height:'+s.zoom+'%;left:'+s.x+'%;top:'+s.y+'%;transform:translate(-'+s.x+'%,-'+s.y+'%)"></div>':'<div class="empty">画像未設定</div>')+
  '<div class="field"><label>端末から画像を選ぶ</label><input type="file" accept="image/*" data-upload="'+i+'"></div>'+
  '<div class="field"><label>画像URL（任意）</label><input type="text" data-src="'+i+'" value="'+esc(s.src.startsWith("data:")?"":s.src)+'" placeholder="https://..."></div>'+
  '<div class="field"><label>代替テキスト</label><input type="text" data-alt="'+i+'" value="'+esc(s.alt)+'"></div>'+
  '<div class="field"><label>キャプション</label><input type="text" data-cap="'+i+'" value="'+esc(s.caption)+'"></div>'+
+ '<div class="field"><label>記事内の配置場所</label><select data-place="'+i+'"><option value="intro" '+((s.place||"") === "intro"?"selected":"")+'>導入文の後</option><option value="1" '+((s.place||"1")==="1"?"selected":"")+'>第1章の後</option><option value="2" '+((s.place||"2")==="2"?"selected":"")+'>第2章の後</option><option value="3" '+((s.place||"3")==="3"?"selected":"")+'>第3章の後</option><option value="4" '+((s.place||"4")==="4"?"selected":"")+'>第4章の後</option><option value="5" '+((s.place||"5")==="5"?"selected":"")+'>第5章の後</option><option value="6" '+((s.place||"6")==="6"?"selected":"")+'>第6章の後</option><option value="end" '+((s.place||"end")==="end"?"selected":"")+'>結びの前</option></select></div>'+
  '<div class="field"><label>拡大率 <output>'+s.zoom+'%</output></label><input type="range" min="100" max="240" value="'+s.zoom+'" data-zoom="'+i+'"></div>'+
  '<div class="columns"><div class="field"><label>左右位置 '+s.x+'%</label><input type="range" min="0" max="100" value="'+s.x+'" data-x="'+i+'"></div><div class="field"><label>上下位置 '+s.y+'%</label><input type="range" min="0" max="100" value="'+s.y+'" data-y="'+i+'"></div></div>'+
  '<div class="btns"><button class="btn" data-up="'+i+'" '+(i===0?"disabled":"")+'>上へ</button><button class="btn" data-down="'+i+'" '+(i===list.length-1?"disabled":"")+'>下へ</button><button class="btn danger" data-remove="'+i+'">画像を外す</button></div></div>').join("");
@@ -90,6 +91,7 @@ function renderSlots(){
  $("slots").querySelectorAll("[data-src]").forEach(el=>el.onchange=()=>{list[+el.dataset.src].src=el.value.trim();renderSlots();renderPreview()});
  $("slots").querySelectorAll("[data-alt]").forEach(el=>el.oninput=()=>list[+el.dataset.alt].alt=el.value);
  $("slots").querySelectorAll("[data-cap]").forEach(el=>el.oninput=()=>list[+el.dataset.cap].caption=el.value);
+ $("slots").querySelectorAll("[data-place]").forEach(el=>el.onchange=()=>{list[+el.dataset.place].place=el.value;renderPreview()});
  ["zoom","x","y"].forEach(k=>$("slots").querySelectorAll("[data-"+k+"]").forEach(el=>el.oninput=()=>{const i=+el.dataset[k];list[i][k]=+el.value;updateSlotVisual(i);renderPreview()}));
  $("slots").querySelectorAll("[data-drag]").forEach(el=>{let start=null;el.addEventListener("pointerdown",e=>{const i=+el.dataset.drag;start={x:e.clientX,y:e.clientY,px:list[i].x,py:list[i].y};el.setPointerCapture(e.pointerId)});el.addEventListener("pointermove",e=>{if(!start)return;const i=+el.dataset.drag,r=el.getBoundingClientRect(),scale=list[i].zoom/100;list[i].x=Math.max(0,Math.min(100,start.px-(e.clientX-start.x)/r.width*100/scale));list[i].y=Math.max(0,Math.min(100,start.py-(e.clientY-start.y)/r.height*100/scale));updateSlotVisual(i);renderPreview()});const stop=()=>start=null;el.addEventListener("pointerup",stop);el.addEventListener("pointercancel",stop)});
  $("slots").querySelectorAll("[data-remove]").forEach(el=>el.onclick=()=>{list.splice(+el.dataset.remove,1);renderSlots();renderPreview()});
@@ -107,21 +109,30 @@ function makeFigure(s,cls=""){
 }
 function renderPreview(){
  $("pTitle").textContent=$("title").value;$("pSubtitle").textContent=$("subtitle").value;$("pDek").textContent=$("dek").value;$("pVol").textContent="VOL."+currentId+" · YSK GLOBAL";
- const images=slots.article.filter(s=>s.src),template=$("layoutTemplate")?.value||"classic";
- const lines=$("body").value.split(/\\n\\s*\\n/).map(v=>v.trim()).filter(Boolean);
- const paras=lines.map(t=>/^#{1,3}\\s/.test(t)||/^\\d+[.．、]/.test(t)?'<h4>'+esc(t.replace(/^#{1,3}\\s*/,""))+'</h4>':'<p>'+esc(t)+'</p>');
- const hero=makeFigure(images[0],"heroPhoto"),second=makeFigure(images[1],"supportPhoto"),third=makeFigure(images[2],"supportPhoto");
+ const images=slots.article.filter(s=>s.src);
+ const blocks=$("body").value.split(/\\n\\s*\\n/).map(v=>v.trim()).filter(Boolean);
+ const sections=[];let current=[];
+ blocks.forEach(t=>{
+  if(/^#{1,3}\\s/.test(t)||/^\\d+[.．、]/.test(t)){
+   if(current.length)sections.push(current);
+   current=[t];
+  }else current.push(t);
+ });
+ if(current.length)sections.push(current);
+ const renderBlock=t=>/^#{1,3}\\s/.test(t)||/^\\d+[.．、]/.test(t)?'<h4>'+esc(t.replace(/^#{1,3}\\s*/,""))+'</h4>':'<p>'+esc(t)+'</p>';
  let bodyHtml="";
- if(template==="classic"){
-  bodyHtml=hero+paras.map((p,i)=>p+(i===Math.min(1,paras.length-1)?second:"")+(i===Math.min(4,paras.length-1)?third:"")).join("");
- }else if(template==="alternating"){
-  bodyHtml=hero+paras.map((p,i)=>p+(i===Math.min(1,paras.length-1)?makeFigure(images[1],"floatRight"):"")+(i===Math.min(4,paras.length-1)?makeFigure(images[2],"floatLeft"):"")).join("");
- }else{
-  bodyHtml=hero+paras.slice(0,Math.min(3,paras.length)).join("")+(images.length>1?'<div class="photoGallery">'+second+third+'</div>':"")+paras.slice(3).join("");
- }
+ const introImage=images.find(s=>(s.place||"") === "intro");
+ if(introImage)bodyHtml+=makeFigure(introImage,"inlineEditorial");
+ sections.forEach((section,index)=>{
+  bodyHtml+=section.map(renderBlock).join("");
+  const img=images.find(s=>(s.place||String(index+1))===String(index+1));
+  if(img)bodyHtml+=makeFigure(img,"inlineEditorial");
+ });
+ const ending=images.find(s=>s.place==="end");
+ if(ending)bodyHtml+=makeFigure(ending,"inlineEditorial");
  $("pImages").innerHTML="";
  $("pBody").innerHTML=bodyHtml;
- $("pBody").className="bodyPreview template-"+template;
+ $("pBody").className="bodyPreview editorialFlow";
  const card=slots.card.find(s=>s.src);$("cardTitle").textContent=$("title").value;$("cardDek").textContent=$("dek").value;
  $("cardPhoto").innerHTML=card?'<img src="'+card.src+'" alt="'+esc(card.alt)+'" style="width:'+card.zoom+'%;height:'+card.zoom+'%;max-width:none;object-fit:cover;position:relative;left:'+card.x+'%;top:'+card.y+'%;transform:translate(-'+card.x+'%,-'+card.y+'%)">':'<div style="height:100%;display:grid;place-items:center;color:#899">カード画像を設定してください</div>';
 }
@@ -130,14 +141,14 @@ $("articleImages").onclick=()=>{mode="article";$("articleImages").classList.add(
 $("cardImage").onclick=()=>{mode="card";$("cardImage").classList.add("active");$("articleImages").classList.remove("active");$("imageHelp").textContent="トップページ・目次カード専用の画像を設定します。本文写真とは別に差し替えや構図調整ができます。";refresh()};
 $("addSlot").onclick=()=>{if(slots[mode].length>=MAX){alert("この試作版では最大6枚です");return}slots[mode].push({src:"",alt:"",caption:"",x:50,y:50,zoom:100});refresh()};
 $("clearSlots").onclick=()=>{if(confirm("この表示場所の画像をすべて外しますか？")){slots[mode]=[];refresh()}};
-["title","subtitle","dek","body","layoutTemplate"].forEach(id=>$(id).addEventListener("input",renderPreview));
+["title","subtitle","dek","body"].forEach(id=>$(id).addEventListener("input",renderPreview));
 $("article").onchange=()=>{currentId=$("article").value;loadLocalizedArticle()};
 $("language").onchange=()=>loadLocalizedArticle();
 $("previewBtn").onclick=()=>{renderPreview();$("status").textContent="プレビューを更新しました。"};
 $("saveDraft").onclick=()=>{try{localDrafts[currentId+":"+$("language").value]=data();localStorage.setItem("ysk-content-studio-v1",JSON.stringify(localDrafts));$("status").textContent="この端末のブラウザに下書きを保存しました。"}catch(e){$("status").textContent="保存容量を超えた可能性があります。画像を減らすか、編集データを書き出してください。"}};
 $("export").onclick=()=>{const blob=new Blob([JSON.stringify(data(),null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="ysk-vol-"+currentId+"-"+$("language").value+"-draft.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);$("status").textContent="編集データを書き出しました。"};
 $("import").onclick=()=>$("importFile").click();
-$("importFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(d.version!==1)throw Error();currentId=d.article;$("article").value=currentId;if(d.template)$("layoutTemplate").value=d.template;$("language").value=d.language;$("title").value=d.title;$("subtitle").value=d.subtitle;$("dek").value=d.dek;$("body").value=d.body;slots=d.slots;refresh();$("status").textContent="編集データを読み込みました。"}catch(err){$("status").textContent="ファイル形式が違うか、読み込みに失敗しました。"}e.target.value=""};
+$("importFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(d.version!==1)throw Error();currentId=d.article;$("article").value=currentId;$("language").value=d.language;$("title").value=d.title;$("subtitle").value=d.subtitle;$("dek").value=d.dek;$("body").value=d.body;slots=d.slots;refresh();$("status").textContent="編集データを読み込みました。"}catch(err){$("status").textContent="ファイル形式が違うか、読み込みに失敗しました。"}e.target.value=""};
 try{localDrafts=JSON.parse(localStorage.getItem("ysk-content-studio-v1")||"{}")}catch(e){}
 if(localDrafts["006:ja"]){const d=localDrafts["006:ja"];$("title").value=d.title;$("subtitle").value=d.subtitle;$("dek").value=d.dek;$("body").value=d.body;slots=d.slots||slots}
 if(!slots.article||!slots.article.length)slots.article=initial;refresh();loadLocalizedArticle();
