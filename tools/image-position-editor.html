@@ -6,15 +6,16 @@
 </style></head><body><main class="wrap">
 <header class="head"><div><div class="tag">YSK GLOBAL · PRIVATE WORKSPACE</div><h1>記事画像の位置調整</h1><p>画像をドラッグして構図を調整し、倍率を決めて保存できます。</p></div><div class="tag">LOCAL BROWSER EDITOR</div></header>
 <div class="layout"><section class="panel"><h2>編集する記事</h2><div class="items" id="items"></div>
+<div class="field"><label>調整する表示場所</label><div class="actions"><button id="modeArticle" class="primary">記事本文</button><button id="modeCard">目次・一覧カード</button></div></div>
 <div class="field"><label for="zoom">拡大・縮小 <output id="zoomVal">100%</output></label><input id="zoom" type="range" min="100" max="240" value="100"></div>
 <div class="field"><label for="x">左右位置 <output id="xVal">50%</output></label><input id="x" type="range" min="0" max="100" value="50"></div>
 <div class="field"><label for="y">上下位置 <output id="yVal">50%</output></label><input id="y" type="range" min="0" max="100" value="50"></div>
 <p class="help">プレビュー画像をマウスまたは指でドラッグしても位置を調整できます。画像自体は加工せず、表示位置と倍率だけを保存します。</p>
 <div class="actions"><button id="reset">この画像をリセット</button><button id="resetAll">すべてリセット</button></div></section>
-<section class="stage"><div class="stage-head"><strong id="currentTitle">Vol.006</strong><span class="tag">16:9 PREVIEW</span></div><div class="preview" id="preview"><img id="photo" alt="記事画像プレビュー"></div><p class="hint">画像の上でドラッグ：位置調整 ／ 下のスライダー：微調整</p>
+<section class="stage"><div class="stage-head"><strong id="currentTitle">Vol.006</strong><span class="tag" id="modeLabel">記事本文 · 16:9</span></div><div class="preview" id="preview"><img id="photo" alt="記事画像プレビュー"></div><p class="hint" id="previewHint">記事本文に表示される画像の構図を調整します。画像の上でドラッグ、またはスライダーで微調整してください。</p>
 <div class="actions"><button class="primary" id="save">このブラウザに保存</button><button id="export">設定をダウンロード</button><button id="copy">設定をコピー</button><button id="importBtn">設定を読み込む</button><input class="file" id="file" type="file" accept="application/json"></div><div class="status" id="status" aria-live="polite"></div>
 <div class="notice">保存内容はこのブラウザ内に保存されます。GitHub Pagesには自動反映されません。公開サイトへ反映するには、設定ファイルをこのチャットに送ってください。こちらでサイト側のCSSに反映し、GitHubへ更新します。</div></section></div>
-<section class="all"><h2>全記事のプレビュー</h2><div class="thumbs" id="thumbs"></div></section>
+<section class="all"><h2>目次・記事一覧カードのプレビュー</h2><p class="help">カード画像は記事本文とは別の位置設定を持ちます。ここで調整した構図はトップページの目次・記事一覧に適用します。</p><div class="thumbs" id="thumbs"></div></section>
 <p class="foot">YSK GLOBAL · この編集ページはサイトの通常メニューには表示していません。保存データはこの端末・このブラウザにのみ保持されます。</p>
 </main><script>
 const base="../";
@@ -26,24 +27,26 @@ const entries=[
 { id:"vol-005",title:"Vol.005｜イエスの教え",src:"https://commons.wikimedia.org/wiki/Special:FilePath/Christ_Teaching_at_Capernaum.jpg?width=1600"},
 { id:"vol-006",title:"Vol.006｜十字架",src:"https://commons.wikimedia.org/wiki/Special:FilePath/Jacopo_Tintoretto_-_Crucifixion_-_WGA22516.jpg?width=1600"}
 ];
-const KEY="ysk-global-image-crop-v1";let settings={};let current=entries[5];let drag=null;
+const KEY="ysk-global-image-crop-v1";let settings={};let current=entries[5];let drag=null;let mode="article";
 const $=id=>document.getElementById(id);
-function get(id){return settings[id]||{x:50,y:50,zoom:100}}
+function settingKey(id){return id+":"+mode}
+function get(id){return settings[settingKey(id)]||(mode==="article"?(settings[id]||{x:50,y:50,zoom:100}):{x:50,y:50,zoom:100})}
+function setMode(next){mode=next;$("modeArticle").classList.toggle("primary",mode==="article");$("modeCard").classList.toggle("primary",mode==="card");$("modeLabel").textContent=(mode==="article"?"記事本文":"目次・一覧カード")+" · 16:9";$("previewHint").textContent=mode==="article"?"記事本文に表示される画像の構図を調整します。":"トップページや目次に表示されるカード画像の構図を調整します。本文画像とは別に保存されます。";apply()}
 function apply(){const s=get(current.id);$("photo").src=current.src;$("photo").style.width=s.zoom+"%";$("photo").style.height=s.zoom+"%";$("photo").style.left=s.x+"%";$("photo").style.top=s.y+"%";$("photo").style.transform="translate(-"+s.x+"%,-"+s.y+"%)";$("zoom").value=s.zoom;$("x").value=s.x;$("y").value=s.y;$("zoomVal").textContent=s.zoom+"%";$("xVal").textContent=s.x+"%";$("yVal").textContent=s.y+"%";$("currentTitle").textContent=current.title;document.querySelectorAll(".items button").forEach(b=>b.classList.toggle("active",b.dataset.id===current.id));renderThumbs()}
-function set(k,v){const s={...get(current.id),[k]:Number(v)};settings[current.id]=s;apply()}
+function set(k,v){const s={...get(current.id),[k]:Number(v)};settings[settingKey(current.id)]=s;apply()}
 function renderItems(){$("items").innerHTML=entries.map(e=>'<button data-id="'+e.id+'">'+e.title+'<small>画像位置・倍率を調整</small></button>').join("");$("items").querySelectorAll("button").forEach(b=>b.onclick=()=>{current=entries.find(e=>e.id===b.dataset.id);apply()})}
 function renderThumbs(){$("thumbs").innerHTML=entries.map(e=>{const s=get(e.id);return '<div class="thumb"><img src="'+e.src+'" alt=""><b>'+e.title+'</b><small>'+s.zoom+'% · X '+s.x+'% · Y '+s.y+'%</small></div>'}).join("")}
 $("zoom").oninput=e=>set("zoom",e.target.value);$("x").oninput=e=>set("x",e.target.value);$("y").oninput=e=>set("y",e.target.value);
-$("reset").onclick=()=>{delete settings[current.id];apply();$("status").textContent="この画像を初期位置に戻しました。"};
+$("reset").onclick=()=>{delete settings[settingKey(current.id)];if(mode==="article")delete settings[current.id];apply();$("status").textContent="この画像を初期位置に戻しました。"};
 $("resetAll").onclick=()=>{if(confirm("全記事の調整を初期化しますか？")){settings={};apply();$("status").textContent="すべて初期化しました。"}};
 $("save").onclick=()=>{try{localStorage.setItem(KEY,JSON.stringify(settings));$("status").textContent="このブラウザに保存しました。";}catch(e){$("status").textContent="保存できませんでした。ブラウザの保存設定を確認してください。"}};
-function exportJson(){return JSON.stringify({version:1,settings},null,2)}
+function exportJson(){return JSON.stringify({version:2,settings},null,2)}
 $("export").onclick=()=>{const blob=new Blob([exportJson()],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="ysk-image-position-settings.json";a.click();URL.revokeObjectURL(a.href);$("status").textContent="設定ファイルをダウンロードしました。"};
 $("copy").onclick=async()=>{try{await navigator.clipboard.writeText(exportJson());$("status").textContent="設定をコピーしました。このチャットに貼り付けてください。"}catch(e){$("status").textContent="コピーできません。設定ファイルをダウンロードしてください。"}};
-$("importBtn").onclick=()=>$("file").click();$("file").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(data.version!==1||!data.settings)throw Error();settings=data.settings;apply();$("status").textContent="設定を読み込みました。保存ボタンでこのブラウザに保存してください。"}catch(err){$("status").textContent="設定ファイルを読み込めませんでした。"}e.target.value=""};
+$("importBtn").onclick=()=>$("file").click();$("file").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(![1,2].includes(data.version)||!data.settings)throw Error();settings=data.settings;apply();$("status").textContent="設定を読み込みました。保存ボタンでこのブラウザに保存してください。"}catch(err){$("status").textContent="設定ファイルを読み込めませんでした。"}e.target.value=""};
 $("preview").addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY,s:{...get(current.id)}};$("preview").setPointerCapture(e.pointerId)});
-$("preview").addEventListener("pointermove",e=>{if(!drag)return;const r=$("preview").getBoundingClientRect();const dx=(e.clientX-drag.x)/r.width*100;const dy=(e.clientY-drag.y)/r.height*100;const z=drag.s.zoom;const scale=z/100;settings[current.id]={...drag.s,x:Math.max(0,Math.min(100,drag.s.x-dx/scale)),y:Math.max(0,Math.min(100,drag.s.y-dy/scale))};apply()});
+$("preview").addEventListener("pointermove",e=>{if(!drag)return;const r=$("preview").getBoundingClientRect();const dx=(e.clientX-drag.x)/r.width*100;const dy=(e.clientY-drag.y)/r.height*100;const z=drag.s.zoom;const scale=z/100;settings[settingKey(current.id)]={...drag.s,x:Math.max(0,Math.min(100,drag.s.x-dx/scale)),y:Math.max(0,Math.min(100,drag.s.y-dy/scale))};apply()});
 $("preview").addEventListener("pointerup",()=>drag=null);$("preview").addEventListener("pointercancel",()=>drag=null);
 try{settings=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){settings={}}
-renderItems();apply();
+$("modeArticle").onclick=()=>setMode("article");$("modeCard").onclick=()=>setMode("card");renderItems();setMode("article");
 </script></body></html>
