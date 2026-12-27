@@ -112,7 +112,8 @@ $("cardImage").onclick=()=>{mode="card";$("cardImage").classList.add("active");$
 $("addSlot").onclick=()=>{if(slots[mode].length>=MAX){alert("この試作版では最大6枚です");return}slots[mode].push({src:"",alt:"",caption:"",x:50,y:50,zoom:100});refresh()};
 $("clearSlots").onclick=()=>{if(confirm("この表示場所の画像をすべて外しますか？")){slots[mode]=[];refresh()}};
 ["title","subtitle","dek","body"].forEach(id=>$(id).addEventListener("input",renderPreview));
-$("article").onchange=()=>{currentId=$("article").value;$("pVol").textContent="VOL."+currentId+" · YSK GLOBAL";$("status").textContent="記事番号を切り替えました。本文内容はこの試作版の入力欄で編集してください。"};
+$("article").onchange=()=>{currentId=$("article").value;loadLocalizedArticle()};
+$("language").onchange=()=>loadLocalizedArticle();
 $("previewBtn").onclick=()=>{renderPreview();$("status").textContent="プレビューを更新しました。"};
 $("saveDraft").onclick=()=>{try{localDrafts[currentId+":"+$("language").value]=data();localStorage.setItem("ysk-content-studio-v1",JSON.stringify(localDrafts));$("status").textContent="この端末のブラウザに下書きを保存しました。"}catch(e){$("status").textContent="保存容量を超えた可能性があります。画像を減らすか、編集データを書き出してください。"}};
 $("export").onclick=()=>{const blob=new Blob([JSON.stringify(data(),null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="ysk-vol-"+currentId+"-"+$("language").value+"-draft.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);$("status").textContent="編集データを書き出しました。"};
