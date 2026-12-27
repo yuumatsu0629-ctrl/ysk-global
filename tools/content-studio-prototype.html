@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YSK GLOBAL｜コンテンツ編集スタジオ（試作）</title>
+<style>
+:root{--navy:#172338;--gold:#9b7b43;--line:#e4e7eb;--muted:#667286;--paper:#f7f6f2}*{box-sizing:border-box}body{margin:0;background:#f4f5f7;color:var(--navy);font-family:Arial,"Noto Sans JP",sans-serif}.wrap{max-width:1380px;margin:auto;padding:22px}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;border-bottom:1px solid var(--line);padding-bottom:18px}.eyebrow{font-size:11px;letter-spacing:.14em;color:var(--gold)}h1{font:26px Georgia,serif;margin:5px 0}.sub{font-size:13px;color:var(--muted)}.pill{border:1px solid #e4d7b8;background:#fffaf0;color:#765d2c;border-radius:30px;padding:7px 12px;font-size:11px}.grid{display:grid;grid-template-columns:340px minmax(0,1fr);gap:18px;margin-top:18px}.panel,.work,.previewPanel{background:white;border:1px solid var(--line);border-radius:12px;padding:17px;min-width:0}.panel h2,.work h2,.previewPanel h2{font-size:15px;margin:0 0 12px}.field{margin:13px 0}.field label{display:block;font-size:12px;font-weight:bold;margin-bottom:6px;color:#536075}.field input[type=text],.field textarea,.field select{width:100%;border:1px solid #dce1e7;border-radius:7px;padding:10px;font:14px/1.6 Arial,"Noto Sans JP",sans-serif;color:var(--navy);background:white}.field textarea{min-height:80px;resize:vertical}.field textarea.body{min-height:270px;font-family:ui-monospace,monospace;font-size:12px}.btns{display:flex;flex-wrap:wrap;gap:8px}.btn{border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--navy);padding:9px 11px;cursor:pointer;font-size:12px}.btn.primary{background:var(--navy);color:white;border-color:var(--navy)}.btn.danger{color:#9a3e36}.btn:disabled{opacity:.4}.right{display:grid;gap:18px}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}.tabs button.active{background:#f8f3e8;border-color:#c4a66b}.imageSlots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.slot{border:1px solid var(--line);border-radius:9px;padding:10px;min-width:0}.slotHead{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12px;font-weight:bold;margin-bottom:8px}.slot img{width:100%;height:130px;object-fit:contain;background:#f1f0ec;border-radius:6px;display:block}.slot .empty{height:130px;background:#f5f5f3;border:1px dashed #cbd1d9;border-radius:6px;display:grid;place-items:center;color:#929aa6;font-size:12px}.slot .field{margin:8px 0}.slot input[type=text]{font-size:11px;padding:7px}.slot input[type=file]{width:100%;font-size:11px}.slot .btns{margin-top:8px}.slot .btn{padding:7px;font-size:11px}.help{font-size:11px;line-height:1.7;color:var(--muted);margin:9px 0}.preview{border:1px solid var(--line);border-radius:8px;padding:22px;max-width:850px;margin:auto;background:white}.preview .kicker{font-size:11px;letter-spacing:.13em;color:var(--gold)}.preview h3{font: bold 30px/1.5 Georgia,"Noto Serif JP",serif;margin:10px 0}.preview .subtitle{font-size:17px;color:#596577}.preview .dek{border-left:3px solid #b89550;padding:8px 13px;color:#596577}.preview .bodyPreview{font:15px/2 Georgia,"Noto Serif JP",serif;white-space:pre-wrap}.preview .bodyPreview img{max-width:100%;height:auto}.notice{background:#fff8e8;border:1px solid #eadbb7;border-radius:8px;padding:12px;color:#6d5a31;font-size:12px;line-height:1.7}.status{font-size:12px;min-height:18px;color:#53745a;margin-top:8px}.file{display:none}.langNote{font-size:11px;color:#7d8796}.footer{font-size:11px;color:#8993a1;margin:18px 0}.columns{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:980px){.grid{grid-template-columns:1fr}.imageSlots{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.wrap{padding:12px}.top{align-items:flex-start;flex-direction:column}.imageSlots{grid-template-columns:1fr}.slot img,.slot .empty{height:180px}.preview{padding:15px}.preview h3{font-size:24px}.columns{grid-template-columns:1fr}}
+</style></head><body><main class="wrap">
+<header class="top"><div><div class="eyebrow">YSK GLOBAL · PRIVATE CONTENT STUDIO</div><h1>記事編集スタジオ（試作版）</h1><div class="sub">記事本文・複数画像・目次カードを一か所で編集するための確認用ツール</div></div><span class="pill">試作 · 公開サイトには未反映</span></header>
+<div class="grid">
+<aside class="panel"><h2>編集する記事</h2>
+<div class="field"><label for="article">記事番号</label><select id="article"><option value="001">Vol.001</option><option value="002">Vol.002</option><option value="003">Vol.003</option><option value="004">Vol.004</option><option value="005">Vol.005</option><option value="006" selected>Vol.006</option></select></div>
+<div class="field"><label for="language">編集言語</label><select id="language"><option value="ja">日本語</option><option value="ko">한국어</option><option value="en">English</option><option value="es">Español</option><option value="pt">Português</option></select><div class="langNote">現在は入力内容の編集プレビュー用。各言語ページへの一括同期はまだ行いません。</div></div>
+<div class="field"><label for="title">記事タイトル</label><input id="title" type="text" value="なぜイエスは十字架にかからなければならなかったのか？"></div>
+<div class="field"><label for="subtitle">サブタイトル</label><textarea id="subtitle">十字架の歴史、福音書の証言、そしてキリスト教の救いの理解</textarea></div>
+<div class="field"><label for="dek">導入文</label><textarea id="dek">十字架は神が最初から定めた唯一の道だったのか。それとも歴史の中で起きた悲劇だったのか。</textarea></div>
+<div class="field"><label for="body">本文テキスト</label><textarea id="body" class="body">1. 十字架刑はローマ帝国の処刑方法だった
+
+十字架刑は古代ローマが反乱者や奴隷などに用いた公開処刑だった。福音書は、イエスがローマ総督ポンティオ・ピラトのもとで十字架につけられたと伝える。
+
+2. 福音書が伝えるイエスの苦悩
+
+ゲツセマネでイエスは、苦難を前に祈り、神への信頼を貫いた。
+
+3. キリスト教における十字架の意味
+
+キリスト教には十字架を説明する複数の神学的伝統がある。</textarea></div>
+<div class="btns"><button class="btn primary" id="previewBtn">プレビュー更新</button><button class="btn" id="saveDraft">この端末に下書き保存</button></div>
+<div class="field"><label>編集データ</label><div class="btns"><button class="btn" id="export">編集データを書き出す</button><button class="btn" id="import">編集データを読み込む</button><input class="file" id="importFile" type="file" accept="application/json"></div></div>
+<div class="status" id="status" aria-live="polite"></div>
+</aside>
+<div class="right">
+<section class="work"><h2>画像管理</h2><div class="tabs"><button class="btn active" id="articleImages">記事内の写真</button><button class="btn" id="cardImage">目次カード画像</button></div>
+<div class="help" id="imageHelp">記事内に掲載する写真を最大6枚まで管理できます。画像を追加・差し替え・削除し、位置と倍率を個別に調整できます。</div>
+<div class="imageSlots" id="slots"></div>
+<div class="btns" style="margin-top:12px"><button class="btn" id="addSlot">＋ 写真を追加</button><button class="btn" id="clearSlots">この表示の画像をすべて外す</button></div>
+</section>
+<section class="previewPanel"><h2>記事プレビュー</h2><div class="preview" id="preview"><div class="kicker" id="pVol">VOL.006 · THE MESSIAH</div><h3 id="pTitle"></h3><div class="subtitle" id="pSubtitle"></div><p class="dek" id="pDek"></p><div id="pImages"></div><div class="bodyPreview" id="pBody"></div></div></section>
+<div class="notice">この試作版は、画像・文章の編集操作とプレビューを確認するためのものです。ローカル画像はブラウザ内でプレビューできますが、公開サイトへのアップロード・反映はまだ行いません。保存した編集データを確認してから、承認後に本番サイトへ反映する設計です。現時点ではログイン認証や複数端末同期はありません。</div>
+</div></div>
+<p class="footer">YSK GLOBAL · CONTENT STUDIO PROTOTYPE · 既存記事・公開ページには変更を加えません。</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);let mode="article";let slots={article:[],card:[]};let currentId="006";let localDrafts={};const MAX=6;
+const initial=[
+{src:"https://commons.wikimedia.org/wiki/Special:FilePath/Jacopo_Tintoretto_-_Crucifixion_-_WGA22516.jpg?width=1600",alt:"十字架刑を描いた歴史的絵画",x:50,y:50,zoom:100,caption:"Jacopo Tintoretto, Crucifixion (1565)"},
+{src:"",alt:"補助画像2",x:50,y:50,zoom:100,caption:""},
+{src:"",alt:"補助画像3",x:50,y:50,zoom:100,caption:""}
+];
+function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function data(){return {version:1,article:currentId,language:$("language").value,title:$("title").value,subtitle:$("subtitle").value,dek:$("dek").value,body:$("body").value,slots}}
+function renderSlots(){
+ const list=slots[mode];$("slots").innerHTML=list.map((s,i)=>'<div class="slot"><div class="slotHead"><span>画像 '+(i+1)+'</span><span>'+(mode==="article"?"本文":"目次カード")+'</span></div>'+(s.src?'<img src="'+s.src+'" alt="">':'<div class="empty">画像未設定</div>')+
+ '<div class="field"><label>端末から画像を選ぶ</label><input type="file" accept="image/*" data-upload="'+i+'"></div>'+
+ '<div class="field"><label>画像URL（任意）</label><input type="text" data-src="'+i+'" value="'+esc(s.src.startsWith("data:")?"":s.src)+'" placeholder="https://..."></div>'+
+ '<div class="field"><label>代替テキスト</label><input type="text" data-alt="'+i+'" value="'+esc(s.alt)+'"></div>'+
+ '<div class="field"><label>キャプション</label><input type="text" data-cap="'+i+'" value="'+esc(s.caption)+'"></div>'+
+ '<div class="field"><label>拡大率 <output>'+s.zoom+'%</output></label><input type="range" min="100" max="240" value="'+s.zoom+'" data-zoom="'+i+'"></div>'+
+ '<div class="columns"><div class="field"><label>左右位置 '+s.x+'%</label><input type="range" min="0" max="100" value="'+s.x+'" data-x="'+i+'"></div><div class="field"><label>上下位置 '+s.y+'%</label><input type="range" min="0" max="100" value="'+s.y+'" data-y="'+i+'"></div></div>'+
+ '<div class="btns"><button class="btn" data-up="'+i+'" '+(i===0?"disabled":"")+'>上へ</button><button class="btn" data-down="'+i+'" '+(i===list.length-1?"disabled":"")+'>下へ</button><button class="btn danger" data-remove="'+i+'">画像を外す</button></div></div>').join("");
+ $("slots").querySelectorAll("[data-upload]").forEach(el=>el.onchange=e=>{const f=e.target.files[0];if(!f)return;if(!f.type.startsWith("image/")){alert("画像ファイルを選択してください");return}const reader=new FileReader();reader.onload=()=>{list[Number(el.dataset.upload)].src=reader.result;renderSlots();renderPreview()};reader.readAsDataURL(f)});
+ $("slots").querySelectorAll("[data-src]").forEach(el=>el.onchange=()=>{list[+el.dataset.src].src=el.value.trim();renderSlots();renderPreview()});
+ $("slots").querySelectorAll("[data-alt]").forEach(el=>el.oninput=()=>list[+el.dataset.alt].alt=el.value);
+ $("slots").querySelectorAll("[data-cap]").forEach(el=>el.oninput=()=>list[+el.dataset.cap].caption=el.value);
+ ["zoom","x","y"].forEach(k=>$("slots").querySelectorAll("[data-"+k+"]").forEach(el=>el.oninput=()=>{list[+el.dataset[k]][k]=+el.value;renderSlots();renderPreview()}));
+ $("slots").querySelectorAll("[data-remove]").forEach(el=>el.onclick=()=>{list.splice(+el.dataset.remove,1);renderSlots();renderPreview()});
+ $("slots").querySelectorAll("[data-up]").forEach(el=>el.onclick=()=>{let i=+el.dataset.up;[list[i-1],list[i]]=[list[i],list[i-1]];renderSlots();renderPreview()});
+ $("slots").querySelectorAll("[data-down]").forEach(el=>el.onclick=()=>{let i=+el.dataset.down;[list[i+1],list[i]]=[list[i],list[i+1]];renderSlots();renderPreview()});
+}
+function renderPreview(){
+ $("pTitle").textContent=$("title").value;$("pSubtitle").textContent=$("subtitle").value;$("pDek").textContent=$("dek").value;$("pBody").textContent=$("body").value;$("pVol").textContent="VOL."+currentId+" · YSK GLOBAL";
+ const arr=[...slots.article,...(slots.card.length?[]:[])];$("pImages").innerHTML=arr.filter(s=>s.src).map(s=>'<figure style="margin:18px 0"><div style="height:auto;aspect-ratio:16/9;overflow:hidden;background:#eee;position:relative"><img src="'+s.src+'" alt="'+esc(s.alt)+'" style="width:'+s.zoom+'%;height:'+s.zoom+'%;max-width:none;object-fit:cover;position:absolute;left:'+s.x+'%;top:'+s.y+'%;transform:translate(-'+s.x+'%,-'+s.y+'%)"></div><figcaption style="font:11px Arial;color:#788294;margin-top:5px">'+esc(s.caption)+'</figcaption></figure>').join("");
+}
+function refresh(){renderSlots();renderPreview()}
+$("articleImages").onclick=()=>{mode="article";$("articleImages").classList.add("active");$("cardImage").classList.remove("active");$("imageHelp").textContent="記事本文に掲載する写真を最大6枚まで管理できます。画像を追加・差し替え・削除し、位置と倍率を個別に調整できます。";refresh()};
+$("cardImage").onclick=()=>{mode="card";$("cardImage").classList.add("active");$("articleImages").classList.remove("active");$("imageHelp").textContent="トップページ・目次カード専用の画像を設定します。本文写真とは別に差し替えや構図調整ができます。";refresh()};
+$("addSlot").onclick=()=>{if(slots[mode].length>=MAX){alert("この試作版では最大6枚です");return}slots[mode].push({src:"",alt:"",caption:"",x:50,y:50,zoom:100});refresh()};
+$("clearSlots").onclick=()=>{if(confirm("この表示場所の画像をすべて外しますか？")){slots[mode]=[];refresh()}};
+["title","subtitle","dek","body"].forEach(id=>$(id).addEventListener("input",renderPreview));
+$("article").onchange=()=>{currentId=$("article").value;$("pVol").textContent="VOL."+currentId+" · YSK GLOBAL";$("status").textContent="記事番号を切り替えました。本文内容はこの試作版の入力欄で編集してください。"};
+$("previewBtn").onclick=()=>{renderPreview();$("status").textContent="プレビューを更新しました。"};
+$("saveDraft").onclick=()=>{try{localDrafts[currentId+":"+$("language").value]=data();localStorage.setItem("ysk-content-studio-v1",JSON.stringify(localDrafts));$("status").textContent="この端末のブラウザに下書きを保存しました。"}catch(e){$("status").textContent="保存容量を超えた可能性があります。画像を減らすか、編集データを書き出してください。"}};
+$("export").onclick=()=>{const blob=new Blob([JSON.stringify(data(),null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="ysk-vol-"+currentId+"-"+$("language").value+"-draft.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);$("status").textContent="編集データを書き出しました。"};
+$("import").onclick=()=>$("importFile").click();
+$("importFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(d.version!==1)throw Error();currentId=d.article;$("article").value=currentId;$("language").value=d.language;$("title").value=d.title;$("subtitle").value=d.subtitle;$("dek").value=d.dek;$("body").value=d.body;slots=d.slots;refresh();$("status").textContent="編集データを読み込みました。"}catch(err){$("status").textContent="ファイル形式が違うか、読み込みに失敗しました。"}e.target.value=""};
+try{localDrafts=JSON.parse(localStorage.getItem("ysk-content-studio-v1")||"{}")}catch(e){}
+if(localDrafts["006:ja"]){const d=localDrafts["006:ja"];$("title").value=d.title;$("subtitle").value=d.subtitle;$("dek").value=d.dek;$("body").value=d.body;slots=d.slots||slots}
+slots.article=initial;refresh();
+</script></body></html>
