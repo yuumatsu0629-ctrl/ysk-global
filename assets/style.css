@@ -130,3 +130,27 @@ img{max-width:100%;height:auto}
     aspect-ratio:16/9;
   }
 }
+
+
+/* Consistent 16:9 cover thumbnails for every article card */
+#articles.article-list .article-card {
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+}
+#articles.article-list .article-card > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9 !important;
+  object-fit: cover !important;
+  object-position: center 32%;
+  background: #f3f0e9;
+  border-radius: 3px;
+}
+@media (max-width: 760px) {
+  #articles.article-list .article-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #articles.article-list .article-card > img {
+    aspect-ratio: 16 / 9 !important;
+  }
+}
