@@ -154,3 +154,8 @@ img{max-width:100%;height:auto}
     aspect-ratio: 16 / 9 !important;
   }
 }
+
+/* Cover focal point: keep the subject's face visible in the first card (Vol.021). */
+#articles.article-list .article-card:first-child > img {
+  object-position: center top !important;
+}
