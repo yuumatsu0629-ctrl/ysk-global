@@ -141,8 +141,8 @@ img{max-width:100%;height:auto}
   width: 100%;
   height: auto;
   aspect-ratio: 16 / 9 !important;
-  object-fit: cover !important;
-  object-position: center 32%;
+  object-fit: contain !important;
+  object-position: center center;
   background: #f3f0e9;
   border-radius: 3px;
 }
@@ -158,4 +158,12 @@ img{max-width:100%;height:auto}
 /* Cover focal point: keep the subject's face visible in the first card (Vol.021). */
 #articles.article-list .article-card:first-child > img {
   object-position: center top !important;
+}
+
+/* Reader-first cover treatment: fixed 16:9 frame without cutting the artwork. */
+#articles.article-list .article-card > img {
+  object-fit: contain !important;
+  object-position: center center !important;
+  background: #f4f1eb;
+  min-width: 0;
 }
