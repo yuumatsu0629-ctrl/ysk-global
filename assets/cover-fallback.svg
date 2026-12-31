@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="t d">
+<title id="t">YSK GLOBAL</title><desc id="d">Your Search for the Kingdom — cover image temporarily unavailable</desc>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#172338"/><stop offset="1" stop-color="#263b58"/></linearGradient></defs>
+<rect width="1200" height="675" fill="url(#g)"/>
+<circle cx="600" cy="285" r="142" fill="none" stroke="#b89a61" stroke-width="2" opacity=".8"/>
+<path d="M600 175v220M485 225c45-22 83-20 115 5v170c-32-25-70-27-115-5zM715 225c-45-22-83-20-115 5v170c32-25 70-27 115-5z" fill="none" stroke="#d5bd8d" stroke-width="5" stroke-linejoin="round"/>
+<text x="600" y="500" fill="#fff" font-family="Georgia,serif" font-size="42" text-anchor="middle" letter-spacing="5">YSK GLOBAL</text>
+<text x="600" y="545" fill="#d5bd8d" font-family="Arial,sans-serif" font-size="18" text-anchor="middle" letter-spacing="3">YOUR SEARCH FOR THE KINGDOM</text>
+</svg>
